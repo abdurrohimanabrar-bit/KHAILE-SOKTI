@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#173e2b" />
+  <meta name="description" content="Khaile Sokti — ঘরের খাবার, প্রতিদিনের শক্তি। মধু, ঘি, খেজুর, মসলা ও নিত্যপ্রয়োজনীয় খাবারের অনলাইন শপ।" />
+  <title>Khaile Sokti — ঘরের খাবার, প্রতিদিনের শক্তি</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-950: #102e20;
+      --green-900: #173e2b;
+      --green-800: #205338;
+      --green-700: #2c6a45;
+      --green-100: #e8f0e8;
+      --cream: #fbf8f1;
+      --paper: #fffefa;
+      --ink: #1c2c23;
+      --muted: #718078;
+      --line: #e9eee8;
+      --orange: #ee8d42;
+      --orange-pale: #fff0df;
+      --shadow: 0 18px 45px rgba(24, 57, 39, .09);
+      --radius: 22px;
+      --max: 1200px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: "Hind Siliguri", "DM Sans", sans-serif; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .announcement { background: var(--green-950); color: #e9f3e9; font-size: 13px; }
+    .announcement-inner { min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .announcement strong { color: #ffd4a8; font-weight: 700; }
+    .announcement-right { display: flex; gap: 20px; opacity: .9; }
+    .site-header { background: rgba(255,254,250,.96); position: sticky; top: 0; z-index: 30; border-bottom: 1px solid rgba(231,237,230,.8); backdrop-filter: blur(16px); }
+    .header-main { display: grid; grid-template-columns: 240px minmax(240px, 1fr) auto; align-items: center; gap: 32px; min-height: 88px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-mark { width: 46px; height: 46px; border-radius: 16px 16px 16px 5px; color: #fff; background: var(--green-800); display: grid; place-items: center; box-shadow: 0 7px 18px rgba(32,83,56,.2); transform: rotate(-3deg); flex: 0 0 auto; }
+    .brand-mark svg { width: 27px; height: 27px; transform: rotate(3deg); }
+    .brand-name { line-height: 1.02; display: flex; flex-direction: column; }
+    .brand-name b { font-family: "DM Sans", sans-serif; font-size: 20px; letter-spacing: -.8px; color: var(--green-950); }
+    .brand-name span { font-size: 11px; color: #87958b; margin-top: 5px; letter-spacing: .4px; }
+    .search-box { display: flex; align-items: center; background: #f5f7f2; border: 1px solid #edf0e8; border-radius: 999px; padding: 5px 6px 5px 16px; min-width: 0; transition: .2s; }
+    .search-box:focus-within { border-color: #a8c5ad; box-shadow: 0 0 0 4px rgba(72,126,83,.08); }
+    .search-box svg { width: 18px; color: #75847a; flex: 0 0 auto; }
+    .search-box input { border: 0; outline: 0; background: transparent; padding: 9px 11px; width: 100%; min-width: 0; color: var(--ink); font-size: 14px; }
+    .search-box button { border: 0; color: white; background: var(--green-800); border-radius: 99px; padding: 10px 19px; font-size: 13px; font-weight: 700; white-space: nowrap; transition: .2s; }
+    .search-box button:hover { background: var(--green-950); }
+    .header-actions { display: flex; align-items: center; gap: 21px; }
+    .header-link { color: #5d6b62; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; white-space: nowrap; }
+    .header-link svg { width: 19px; height: 19px; stroke: var(--green-800); }
+    .cart-trigger { position: relative; border: 0; background: var(--orange-pale); color: #9d5925; height: 46px; padding: 0 16px; border-radius: 99px; display: inline-flex; gap: 10px; align-items: center; font-weight: 700; }
+    .cart-trigger svg { width: 19px; height: 19px; }
+    .cart-count { min-width: 19px; height: 19px; display: inline-grid; place-items: center; border-radius: 99px; background: var(--orange); color: white; font: 700 10px "DM Sans", sans-serif; }
+    .nav-wrap { border-top: 1px solid #f0f2ed; }
+    .main-nav { display: flex; align-items: center; justify-content: space-between; min-height: 45px; gap: 20px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 13px; font-weight: 600; color: #56645b; }
+    .nav-links a { padding: 14px 0; position: relative; transition: .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--green-800); }
+    .nav-links a.active:after { content: ""; height: 2px; background: var(--orange); position: absolute; bottom: 7px; left: 0; right: 0; border-radius: 2px; }
+    .nav-offer { color: #b6652a; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; }
+    .nav-offer svg { width: 15px; }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: white; border-radius: 12px; width: 42px; height: 42px; color: var(--green-900); }
+    .menu-toggle svg { width: 20px; }
+
+    .hero { padding: 28px 0 20px; background: linear-gradient(180deg, #fffefa 0%, #f8f8f0 100%); }
+    .hero-card { min-height: 440px; overflow: hidden; border-radius: 30px; position: relative; display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; background: radial-gradient(circle at 85% 45%, #3d754e 0%, #24543a 34%, #173e2b 70%); color: white; box-shadow: 0 22px 55px rgba(22,61,41,.17); }
+    .hero-card:before { content: ""; position: absolute; width: 510px; height: 510px; border: 1px solid rgba(255,255,255,.11); border-radius: 50%; right: 5%; top: -38%; box-shadow: 0 0 0 42px rgba(255,255,255,.025), 0 0 0 88px rgba(255,255,255,.025); }
+    .hero-copy { position: relative; z-index: 2; padding: 58px 0 58px 64px; max-width: 580px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #ffcf9e; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; font-family: "DM Sans", sans-serif; font-weight: 700; }
+    .eyebrow:before { content: ""; width: 24px; height: 1px; background: var(--orange); }
+    .hero h1 { font-size: clamp(39px, 5vw, 62px); line-height: 1.12; letter-spacing: -.7px; margin: 18px 0 16px; font-weight: 700; }
+    .hero h1 span { color: #f5b36e; }
+    .hero-copy p { color: #d3e3d4; line-height: 1.8; max-width: 445px; font-size: 16px; margin: 0 0 27px; }
+    .hero-buttons { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .btn-primary, .btn-light { display: inline-flex; justify-content: center; align-items: center; gap: 9px; border: 0; border-radius: 99px; padding: 14px 23px; font-weight: 700; font-size: 14px; transition: .2s; }
+    .btn-primary { background: var(--orange); color: #2b2119; box-shadow: 0 8px 18px rgba(238,141,66,.22); }
+    .btn-primary:hover { transform: translateY(-2px); background: #f5a15a; }
+    .btn-light { background: rgba(255,255,255,.1); color: white; border: 1px solid rgba(255,255,255,.22); }
+    .btn-light:hover { background: rgba(255,255,255,.18); }
+    .btn-primary svg, .btn-light svg { width: 17px; }
+    .hero-art { position: relative; min-height: 420px; display: flex; justify-content: center; align-items: center; padding: 28px 36px 28px 0; z-index: 1; }
+    .hero-image-frame { width: min(100%, 490px); height: 350px; border-radius: 48% 48% 32px 32px; overflow: hidden; transform: rotate(2deg); border: 8px solid rgba(255,255,255,.13); box-shadow: 0 24px 55px rgba(0,0,0,.25); background: #f0e7d8; }
+    .hero-image-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-image-frame.image-fallback { display: grid; place-items: center; background: linear-gradient(135deg,#f5e7cf,#d9e7d7); }
+    .hero-image-frame.image-fallback:after { content: "🍯   🫙   🌰"; font-size: clamp(38px,5vw,64px); letter-spacing: 5px; }
+    .hero-note { position: absolute; z-index: 2; right: 4%; bottom: 45px; background: #fffdf7; color: var(--green-900); padding: 14px 18px; border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,.15); transform: rotate(-3deg); }
+    .hero-note b { display: block; font-family: "DM Sans", sans-serif; font-size: 17px; }
+    .hero-note span { font-size: 11px; color: #758277; }
+    .hero-stamp { position: absolute; top: 44px; right: 11%; z-index: 2; width: 76px; height: 76px; border: 1px dashed rgba(255,255,255,.65); background: var(--orange); color: #352417; border-radius: 50%; display: grid; place-items: center; text-align: center; font-size: 11px; font-weight: 700; line-height: 1.2; transform: rotate(10deg); box-shadow: 0 6px 22px rgba(0,0,0,.12); }
+
+    .trust-strip { padding: 17px 0; background: white; border-bottom: 1px solid #f1f2ed; }
+    .trust-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+    .trust-item { display: flex; align-items: center; justify-content: center; gap: 11px; color: #6d7c71; font-size: 12px; }
+    .trust-icon { width: 37px; height: 37px; border-radius: 13px; background: var(--green-100); color: var(--green-800); display: grid; place-items: center; flex: 0 0 auto; }
+    .trust-icon svg { width: 18px; }
+    .trust-item b { display: block; color: var(--green-950); font-size: 13px; margin-bottom: 1px; }
+
+    .section { padding: 72px 0 18px; }
+    .section-head { display: flex; justify-content: space-between; gap: 20px; align-items: end; margin-bottom: 26px; }
+    .section-kicker { display: block; color: var(--orange); font: 700 11px "DM Sans", sans-serif; text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 7px; }
+    .section-title { font-size: clamp(27px, 3vw, 35px); letter-spacing: -.4px; margin: 0; color: var(--green-950); line-height: 1.25; }
+    .section-subtitle { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+    .text-link { color: var(--green-800); font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; gap: 7px; padding-bottom: 5px; white-space: nowrap; }
+    .text-link svg { width: 15px; }
+    .category-grid { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: 14px; }
+    .category-card { border: 1px solid #edf0e9; border-radius: 18px; background: white; padding: 19px 10px 15px; text-align: center; transition: .22s; cursor: pointer; }
+    .category-card:hover, .category-card.selected { transform: translateY(-4px); border-color: #c5d8c7; box-shadow: 0 13px 28px rgba(35,76,48,.08); }
+    .category-emoji { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 11px; background: var(--cat-bg, #eef4ea); font-size: 29px; }
+    .category-card b { display: block; font-size: 13px; color: var(--green-950); font-weight: 700; }
+    .category-card span:last-child { color: #98a49a; font-size: 10px; display: block; margin-top: 3px; }
+
+    .product-section { padding-top: 76px; }
+    .product-toolbar { display: flex; gap: 8px; align-items: center; }
+    .filter-chip { border: 1px solid #e5ebe4; background: white; color: #647369; border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 600; }
+    .filter-chip.active, .filter-chip:hover { background: var(--green-800); color: white; border-color: var(--green-800); }
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 19px; }
+    .product-card { min-width: 0; position: relative; overflow: hidden; background: white; border: 1px solid #edf0e9; border-radius: 19px; transition: .24s; }
+    .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: #e2eade; }
+    .product-image { height: 220px; position: relative; background: #f5f3ed; overflow: hidden; }
+    .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
+    .product-image.image-fallback { display: grid; place-items: center; background: linear-gradient(135deg,#edf2e9,#f6e8d6); }
+    .product-image.image-fallback:after { content: "🌿"; font-size: 48px; }
+    .product-card:hover .product-image img { transform: scale(1.045); }
+    .product-badge { position: absolute; top: 13px; left: 13px; background: var(--orange); color: #362517; font: 700 10px "DM Sans", sans-serif; border-radius: 99px; padding: 6px 10px; }
+    .wish-btn { position: absolute; right: 12px; top: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255,255,255,.91); color: #7b887e; display: grid; place-items: center; }
+    .wish-btn svg { width: 17px; }
+    .wish-btn.liked { color: #d45c54; }
+    .product-content { padding: 15px 15px 16px; }
+    .product-category { font: 700 10px "DM Sans", sans-serif; text-transform: uppercase; color: #92a095; letter-spacing: .8px; }
+    .product-name { min-height: 44px; margin: 5px 0 8px; font-weight: 600; color: var(--green-950); font-size: 16px; line-height: 1.35; }
+    .rating { display: flex; align-items: center; gap: 5px; color: #e99b3f; font: 11px "DM Sans", sans-serif; }
+    .rating span { color: #9ca79e; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 13px; }
+    .price { font: 800 17px "DM Sans", sans-serif; color: var(--green-900); white-space: nowrap; }
+    .old-price { color: #aab4ac; text-decoration: line-through; font: 11px "DM Sans", sans-serif; margin-left: 4px; }
+    .add-btn { border: 0; border-radius: 99px; color: white; background: var(--green-800); width: 39px; height: 39px; display: grid; place-items: center; transition: .2s; flex: 0 0 auto; }
+    .add-btn:hover { background: var(--orange); color: #3e2c1e; transform: rotate(5deg); }
+    .add-btn svg { width: 18px; }
+    .no-results { display: none; border: 1px dashed #ccd9cd; background: #f7faf5; padding: 32px; text-align: center; border-radius: 18px; color: var(--muted); grid-column: 1/-1; }
+
+    .combo-section { padding: 78px 0 18px; }
+    .combo-card { min-height: 318px; display: grid; grid-template-columns: 1.05fr .95fr; overflow: hidden; border-radius: 26px; background: #f6ead9; position: relative; }
+    .combo-copy { padding: 48px 56px; position: relative; z-index: 2; }
+    .combo-copy .section-kicker { color: #b86b32; }
+    .combo-copy h2 { margin: 0 0 12px; font-size: clamp(28px, 3vw, 39px); line-height: 1.2; color: #4b3625; }
+    .combo-copy p { margin: 0 0 23px; color: #81684f; font-size: 14px; max-width: 430px; line-height: 1.75; }
+    .combo-copy .btn-primary { background: var(--green-800); color: white; box-shadow: none; }
+    .combo-art { min-height: 318px; position: relative; background: radial-gradient(circle at 50% 50%, #f8d6a8, #eac499); }
+    .combo-art:before { content: ""; position: absolute; inset: 24px; border: 1px solid rgba(99,65,34,.15); border-radius: 45% 45% 22px 22px; transform: rotate(-6deg); }
+    .combo-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; opacity: .9; }
+    .combo-tag { position: absolute; top: 27px; right: 30px; border-radius: 50%; width: 82px; height: 82px; background: var(--orange); color: #3c2b1c; display: grid; place-items: center; text-align: center; font: 800 12px/1.2 "DM Sans", sans-serif; transform: rotate(8deg); box-shadow: 0 8px 18px rgba(89,53,20,.13); }
+
+    .split-feature { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; margin-top: 45px; }
+    .feature-tile { min-height: 205px; overflow: hidden; border-radius: 21px; position: relative; padding: 27px 30px; display: flex; align-items: center; }
+    .feature-tile:nth-child(1) { background: #e8f0e7; }
+    .feature-tile:nth-child(2) { background: #fff0df; }
+    .feature-tile .tile-copy { position: relative; z-index: 2; max-width: 60%; }
+    .feature-tile small { color: #7b8d7d; font: 700 10px "DM Sans", sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+    .feature-tile h3 { color: var(--green-950); margin: 8px 0 13px; font-size: 24px; line-height: 1.23; }
+    .feature-tile a { color: var(--green-800); font-size: 12px; font-weight: 700; border-bottom: 1px solid #9cb59f; padding-bottom: 3px; }
+    .feature-tile img { position: absolute; width: 46%; height: 100%; right: 0; top: 0; object-fit: cover; mask-image: linear-gradient(90deg, transparent 0%, black 27%); }
+
+    .promise-section { padding: 80px 0 20px; }
+    .promise-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .promise-card { padding: 23px; border-radius: 18px; background: #f8faf6; border: 1px solid #eef2ec; }
+    .promise-card .promise-icon { width: 45px; height: 45px; border-radius: 14px; background: white; color: var(--green-800); display: grid; place-items: center; margin-bottom: 15px; box-shadow: 0 5px 14px rgba(20,55,34,.06); }
+    .promise-icon svg { width: 22px; }
+    .promise-card h3 { font-size: 16px; margin: 0 0 7px; color: var(--green-950); }
+    .promise-card p { margin: 0; color: #809087; font-size: 12px; line-height: 1.7; }
+
+    .reviews-section { padding: 80px 0 78px; background: var(--cream); margin-top: 65px; }
+    .reviews-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 17px; }
+    .review-card { padding: 23px; border-radius: 18px; background: white; border: 1px solid #eff0e9; }
+    .review-stars { color: #e9a04e; letter-spacing: 2px; font-size: 13px; }
+    .review-card p { color: #6c7a70; font-size: 13px; line-height: 1.75; margin: 13px 0 19px; }
+    .review-user { display: flex; align-items: center; gap: 10px; }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #e8f0e7; color: var(--green-800); font-weight: 700; }
+    .review-user b { display: block; font-size: 12px; color: var(--green-950); }
+    .review-user span { display: block; font-size: 10px; color: #9aa59b; }
+
+    .newsletter { padding: 0 0 70px; background: var(--cream); }
+    .newsletter-box { background: var(--green-900); color: white; border-radius: 22px; padding: 30px 43px; display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+    .newsletter-box h2 { margin: 0 0 5px; font-size: 23px; }
+    .newsletter-box p { margin: 0; color: #c6d8c7; font-size: 12px; }
+    .newsletter-form { display: flex; gap: 8px; width: min(420px, 100%); background: white; border-radius: 99px; padding: 5px; }
+    .newsletter-form input { width: 100%; min-width: 0; border: 0; outline: 0; padding: 0 14px; font-size: 12px; color: var(--ink); background: transparent; }
+    .newsletter-form button { border: 0; background: var(--orange); color: #3b2818; border-radius: 99px; padding: 11px 18px; font-weight: 700; font-size: 12px; white-space: nowrap; }
+    .footer { background: #102f20; color: #d4e0d5; padding: 55px 0 20px; }
+    .footer-grid { display: grid; grid-template-columns: 1.45fr 1fr 1fr 1.1fr; gap: 40px; padding-bottom: 40px; }
+    .footer .brand-name b { color: white; }
+    .footer .brand-name span { color: #9bb09e; }
+    .footer-about p { color: #9fb2a2; font-size: 12px; line-height: 1.8; max-width: 280px; margin: 17px 0; }
+    .socials { display: flex; gap: 8px; }
+    .socials a { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.1); color: white; font: 700 12px "DM Sans", sans-serif; }
+    .footer-col h4 { color: white; margin: 4px 0 17px; font-size: 14px; }
+    .footer-col a, .footer-col p { display: block; color: #9fb2a2; font-size: 12px; margin: 0 0 11px; }
+    .footer-col a:hover { color: #ffc18d; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 17px; display: flex; align-items: center; justify-content: space-between; gap: 15px; color: #829b88; font-size: 11px; }
+    .payment-pills { display: flex; gap: 6px; }
+    .payment-pills span { background: rgba(255,255,255,.11); border-radius: 4px; padding: 4px 7px; color: #d6e2d7; font: 700 9px "DM Sans", sans-serif; }
+
+    .overlay { position: fixed; inset: 0; background: rgba(8,25,16,.42); z-index: 60; opacity: 0; visibility: hidden; transition: .25s; }
+    .overlay.open { opacity: 1; visibility: visible; }
+    .cart-drawer { position: fixed; z-index: 70; right: 0; top: 0; height: 100dvh; width: min(440px, 100%); background: #fffefa; box-shadow: -14px 0 45px rgba(0,0,0,.14); transform: translateX(105%); transition: transform .3s ease; display: flex; flex-direction: column; }
+    .cart-drawer.open { transform: translateX(0); }
+    .drawer-head { padding: 22px 23px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-head h3 { margin: 0; color: var(--green-950); font-size: 20px; }
+    .drawer-head span { display: block; color: #91a095; font-size: 11px; margin-top: 2px; }
+    .icon-btn { width: 36px; height: 36px; border: 0; background: #f1f4ef; color: var(--green-900); border-radius: 50%; display: grid; place-items: center; }
+    .icon-btn svg { width: 18px; }
+    .cart-items { padding: 12px 22px; overflow: auto; flex: 1; }
+    .cart-empty { text-align: center; padding: 60px 20px; color: #91a095; }
+    .cart-empty .empty-icon { font-size: 45px; margin-bottom: 12px; }
+    .cart-empty b { display: block; color: var(--green-900); font-size: 16px; margin-bottom: 4px; }
+    .cart-row { display: grid; grid-template-columns: 68px 1fr auto; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid #eff2ec; }
+    .cart-row img { width: 68px; height: 68px; object-fit: cover; border-radius: 12px; background: #f2f1e9; }
+    .cart-row h4 { margin: 0 0 5px; font-size: 13px; color: var(--green-950); }
+    .cart-row .cart-price { color: #839087; font: 700 12px "DM Sans", sans-serif; }
+    .qty-control { display: inline-flex; align-items: center; border: 1px solid #e3eae1; border-radius: 99px; margin-top: 8px; overflow: hidden; }
+    .qty-control button { border: 0; background: #f7f9f5; color: var(--green-800); width: 25px; height: 24px; font-weight: 700; }
+    .qty-control span { min-width: 25px; text-align: center; font: 700 11px "DM Sans", sans-serif; }
+    .remove-item { background: none; border: 0; color: #b7c0b8; padding: 4px; }
+    .remove-item svg { width: 16px; }
+    .drawer-foot { border-top: 1px solid var(--line); padding: 18px 22px 23px; background: white; }
+    .subtotal-line { display: flex; justify-content: space-between; color: #68776d; font-size: 13px; margin-bottom: 8px; }
+    .subtotal-line.total { font-size: 17px; color: var(--green-950); font-weight: 700; margin-top: 11px; }
+    .checkout-btn { width: 100%; margin-top: 14px; border: 0; border-radius: 99px; padding: 14px; background: var(--green-800); color: white; font-weight: 700; font-size: 14px; }
+    .checkout-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .checkout-note { font-size: 10px; color: #9aa59b; text-align: center; margin: 10px 0 0; }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 20px); opacity: 0; visibility: hidden; z-index: 100; background: var(--green-950); color: white; padding: 12px 18px; border-radius: 99px; font-size: 12px; box-shadow: 0 10px 26px rgba(0,0,0,.17); transition: .25s; white-space: nowrap; }
+    .toast.show { opacity: 1; visibility: visible; transform: translate(-50%,0); }
+    .modal { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: rgba(8,25,16,.5); opacity: 0; visibility: hidden; transition: .2s; }
+    .modal.open { opacity: 1; visibility: visible; }
+    .modal-card { width: min(500px, 100%); background: white; border-radius: 22px; padding: 28px; box-shadow: 0 22px 70px rgba(0,0,0,.2); transform: translateY(10px); transition: .2s; }
+    .modal.open .modal-card { transform: translateY(0); }
+    .modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; }
+    .modal-card h3 { margin: 0 0 5px; font-size: 21px; color: var(--green-950); }
+    .modal-card p { margin: 0 0 20px; color: #87958a; font-size: 12px; line-height: 1.7; }
+    .demo-alert { border: 1px solid #f0d6b6; background: #fff7ea; color: #8c5c31; padding: 14px; border-radius: 13px; font-size: 12px; line-height: 1.7; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+    .modal-actions button { flex: 1; border: 0; border-radius: 99px; padding: 12px; font-size: 13px; font-weight: 700; }
+    .modal-actions .continue { background: var(--green-800); color: white; }
+    .modal-actions .close-modal { background: #f1f4ef; color: var(--green-900); }
+    .mobile-bottom { display: none; }
+
+    @media (max-width: 980px) {
+      .header-main { grid-template-columns: 210px 1fr auto; gap: 18px; }
+      .header-actions .header-link { display: none; }
+      .nav-links { gap: 18px; }
+      .hero-copy { padding-left: 42px; }
+      .hero-card { min-height: 400px; }
+      .hero-art { min-height: 390px; }
+      .hero-image-frame { height: 315px; }
+      .category-grid { grid-template-columns: repeat(4,1fr); }
+      .product-grid { grid-template-columns: repeat(3,1fr); }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(var(--max), calc(100% - 30px)); }
+      .announcement-inner { justify-content: center; text-align: center; min-height: 31px; }
+      .announcement-right { display: none; }
+      .header-main { min-height: 72px; grid-template-columns: 1fr auto; gap: 12px; }
+      .brand-mark { width: 41px; height: 41px; border-radius: 14px 14px 14px 5px; }
+      .brand-name b { font-size: 18px; }
+      .brand-name span { font-size: 10px; }
+      .header-main > .search-box { display: none; }
+      .header-main.search-open { grid-template-columns: 1fr auto; padding-bottom: 11px; }
+      .header-main.search-open > .search-box { display: flex; grid-column: 1 / -1; grid-row: 2; width: 100%; }
+      .header-actions { gap: 8px; }
+      .cart-trigger { height: 41px; padding: 0 12px; font-size: 12px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-wrap { display: none; }
+      .nav-wrap.mobile-open { display: block; }
+      .main-nav { display: block; padding: 7px 0 12px; }
+      .nav-links { flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links a { padding: 10px 3px; border-bottom: 1px solid #f0f2ed; }
+      .nav-links a.active:after { display: none; }
+      .nav-offer { padding: 11px 3px 3px; }
+      .hero { padding-top: 14px; }
+      .hero-card { display: flex; flex-direction: column; align-items: stretch; min-height: 0; border-radius: 23px; }
+      .hero-copy { padding: 34px 25px 10px; }
+      .hero h1 { font-size: 38px; margin: 14px 0 12px; }
+      .hero-copy p { font-size: 13px; margin-bottom: 20px; }
+      .btn-primary, .btn-light { padding: 12px 17px; font-size: 12px; }
+      .hero-art { min-height: 250px; padding: 10px 20px 30px; }
+      .hero-image-frame { width: 83%; height: 220px; border-width: 5px; border-radius: 42% 42% 22px 22px; }
+      .hero-note { right: 4%; bottom: 25px; padding: 9px 12px; }
+      .hero-note b { font-size: 13px; }
+      .hero-note span { font-size: 9px; }
+      .hero-stamp { width: 59px; height: 59px; right: 7%; top: 2px; font-size: 9px; }
+      .trust-grid { grid-template-columns: 1fr 1fr; gap: 14px 8px; }
+      .trust-item { justify-content: flex-start; font-size: 10px; }
+      .trust-item b { font-size: 11px; }
+      .trust-icon { width: 32px; height: 32px; border-radius: 11px; }
+      .section { padding-top: 55px; }
+      .section-head { align-items: flex-start; margin-bottom: 19px; }
+      .section-title { font-size: 26px; }
+      .section-subtitle { font-size: 12px; }
+      .text-link { font-size: 11px; padding-top: 22px; }
+      .category-grid { grid-template-columns: repeat(4,1fr); gap: 9px; }
+      .category-card { padding: 13px 4px 11px; border-radius: 15px; }
+      .category-emoji { width: 49px; height: 49px; font-size: 23px; margin-bottom: 7px; }
+      .category-card b { font-size: 11px; }
+      .category-card span:last-child { font-size: 9px; }
+      .product-section { padding-top: 56px; }
+      .product-toolbar { flex-wrap: wrap; justify-content: flex-start; }
+      .filter-chip { padding: 7px 11px; font-size: 10px; }
+      .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; }
+      .product-image { height: 155px; }
+      .product-content { padding: 11px; }
+      .product-name { font-size: 13px; min-height: 36px; }
+      .product-category { font-size: 8px; }
+      .price { font-size: 14px; }
+      .old-price { font-size: 9px; }
+      .add-btn { width: 34px; height: 34px; }
+      .product-bottom { margin-top: 10px; }
+      .product-badge { top: 8px; left: 8px; padding: 5px 7px; font-size: 8px; }
+      .wish-btn { width: 29px; height: 29px; right: 8px; top: 8px; }
+      .combo-section { padding-top: 55px; }
+      .combo-card { display: flex; flex-direction: column; }
+      .combo-copy { padding: 30px 25px 23px; }
+      .combo-copy h2 { font-size: 28px; }
+      .combo-art { min-height: 205px; }
+      .combo-art img { object-position: center 55%; }
+      .combo-tag { width: 65px; height: 65px; font-size: 10px; right: 17px; top: 13px; }
+      .split-feature { grid-template-columns: 1fr; margin-top: 30px; gap: 11px; }
+      .feature-tile { min-height: 165px; padding: 22px; }
+      .feature-tile h3 { font-size: 21px; }
+      .promise-section { padding-top: 57px; }
+      .promise-grid { grid-template-columns: 1fr; gap: 10px; }
+      .promise-card { padding: 18px; display: flex; align-items: center; gap: 15px; }
+      .promise-card .promise-icon { margin: 0; flex: 0 0 auto; }
+      .promise-card h3 { font-size: 14px; }
+      .promise-card p { font-size: 11px; }
+      .reviews-section { margin-top: 43px; padding: 55px 0; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .review-card { padding: 18px; }
+      .newsletter { padding-bottom: 48px; }
+      .newsletter-box { display: block; padding: 25px 20px; }
+      .newsletter-box h2 { font-size: 20px; }
+      .newsletter-form { margin-top: 17px; }
+      .footer { padding-top: 40px; padding-bottom: 85px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 26px 18px; }
+      .footer-about { grid-column: 1/-1; }
+      .footer-about p { max-width: 100%; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .mobile-bottom { display: flex; position: fixed; z-index: 25; bottom: 0; left: 0; right: 0; background: rgba(255,254,250,.97); border-top: 1px solid #e8eee6; padding: 8px 15px max(8px, env(safe-area-inset-bottom)); justify-content: space-around; backdrop-filter: blur(12px); }
+      .mobile-bottom a, .mobile-bottom button { background: none; border: 0; color: #75847a; font-size: 9px; display: grid; gap: 3px; justify-items: center; }
+      .mobile-bottom svg { width: 19px; height: 19px; color: var(--green-800); }
+      .toast { bottom: 78px; font-size: 11px; }
+    }
+    @media (max-width: 380px) {
+      .brand-name b { font-size: 16px; }
+      .cart-trigger { padding: 0 9px; gap: 6px; }
+      .hero h1 { font-size: 34px; }
+      .product-image { height: 135px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">
+    <div class="container announcement-inner">
+      <span>প্রতিদিনের বাজারে <strong>বিশুদ্ধতার ছোঁয়া</strong> — Khaile Sokti-তে স্বাগতম</span>
+      <div class="announcement-right"><span>সাহায্য ও যোগাযোগ</span><span>অর্ডার ট্র্যাকিং</span></div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-main">
+      <a class="brand" href="#home" aria-label="Khaile Sokti home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 23C8 13 15 7 26 6c-1 10-7 17-17 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 25c4-6 8-10 15-15M14 18l-1-6m6 1 5 1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="brand-name"><b>Khaile Sokti</b><span>খাবারে ভরসা, প্রতিদিন শক্তি</span></span>
+      </a>
+      <form class="search-box" id="searchForm" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+        <input id="searchInput" type="search" placeholder="আপনার পছন্দের পণ্য খুঁজুন..." aria-label="পণ্য খুঁজুন" />
+        <button type="submit">খুঁজুন</button>
+      </form>
+      <div class="header-actions">
+        <a class="header-link" href="#promise"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h2l2.2 10.3a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L22 9H7"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>শপিং</a>
+        <button class="cart-trigger" id="openCart" aria-label="কার্ট খুলুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.1 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L22 8H7"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>কার্ট <span class="cart-count" id="cartCount">0</span></button>
+        <button class="menu-toggle" id="menuToggle" aria-label="মেনু খুলুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+    <div class="nav-wrap" id="navWrap">
+      <nav class="container main-nav" aria-label="প্রধান মেনু">
+        <div class="nav-links">
+          <a href="#home" class="active">হোম</a>
+          <a href="#categories">ক্যাটাগরি</a>
+          <a href="#products">সব পণ্য</a>
+          <a href="#combos">কম্বো অফার</a>
+          <a href="#reviews">কাস্টমার মতামত</a>
+          <a href="#footer">যোগাযোগ</a>
+        </div>
+        <a class="nav-offer" href="#products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2Z"/></svg>আজকের সেরা অফার</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="eyebrow">GOOD FOOD · GOOD MOOD</span>
+            <h1>খাবারে ভরসা,<br /><span>প্রতিদিন শক্তি।</span></h1>
+            <p>পরিবারের প্রতিদিনের রান্না আর পুষ্টিকর মুহূর্তের জন্য বেছে নিন মধু, ঘি, খেজুর, মসলা ও দরকারি সব খাবার—এক জায়গায়।</p>
+            <div class="hero-buttons">
+              <a class="btn-primary" href="#products">এখনই শপিং করুন <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+              <a class="btn-light" href="#categories">ক্যাটাগরি দেখুন</a>
+            </div>
+          </div>
+          <div class="hero-art">
+            <div class="hero-image-frame"><img src="https://www.gethealthybowl.com/images/hb-cat-valueadded.webp" alt="মধু, ঘি, তেল ও প্রাকৃতিক খাবারের সংগ্রহ" onerror="this.style.display='none';this.parentElement.classList.add('image-fallback')" /></div>
+            <div class="hero-stamp">NATURAL<br />CHOICES<br />FOR HOME</div>
+            <div class="hero-note"><b>প্রতিদিনের ভালোবাসা</b><span>আপনার পরিবারের জন্য</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="আমাদের সেবা">
+      <div class="container trust-grid">
+        <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v5c0 5 3.4 8.3 8 10 4.6-1.7 8-5 8-10V6l-8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span><span><b>যত্নে বাছাই</b>মানকে গুরুত্ব দিই</span></div>
+        <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="18" cy="19" r="1.5"/></svg></span><span><b>সহজ ডেলিভারি</b>আপনার দোরগোড়ায়</span></div>
+        <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M17 7.5c0-1.7-2-3-5-3s-5 1.3-5 3 1.5 2.6 5 3.5 5 1.8 5 3.5-2 3-5 3-5-1.3-5-3"/></svg></span><span><b>সাশ্রয়ী দাম</b>স্মার্ট বাজার, ভালো পছন্দ</span></div>
+        <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z"/></svg></span><span><b>পরিবারের কথা ভেবে</b>প্রতিদিনের প্রয়োজন</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="section-kicker">SHOP BY CATEGORY</span><h2 class="section-title">ক্যাটাগরি অনুযায়ী খুঁজুন</h2><p class="section-subtitle">আপনার রান্নাঘরের পছন্দের সবকিছু এক জায়গায়</p></div>
+          <a class="text-link" href="#products">সব পণ্য দেখুন <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="category-grid" id="categoryGrid">
+          <button class="category-card" data-category="Honey" style="--cat-bg:#fff1df"><span class="category-emoji">🍯</span><b>মধু</b><span>Honey</span></button>
+          <button class="category-card" data-category="Oil & Ghee" style="--cat-bg:#f8f0d8"><span class="category-emoji">🫙</span><b>তেল ও ঘি</b><span>Oil & Ghee</span></button>
+          <button class="category-card" data-category="Dates" style="--cat-bg:#f7e8df"><span class="category-emoji">🌴</span><b>খেজুর</b><span>Dates</span></button>
+          <button class="category-card" data-category="Spices" style="--cat-bg:#f9e9dc"><span class="category-emoji">🌶️</span><b>মসলা</b><span>Spices</span></button>
+          <button class="category-card" data-category="Nuts" style="--cat-bg:#f0eadf"><span class="category-emoji">🥜</span><b>বাদাম ও বীজ</b><span>Nuts & Seeds</span></button>
+          <button class="category-card" data-category="Rice & Grains" style="--cat-bg:#edf1e4"><span class="category-emoji">🌾</span><b>চাল ও শস্য</b><span>Rice & Grains</span></button>
+          <button class="category-card" data-category="Sweeteners" style="--cat-bg:#f7e9d8"><span class="category-emoji">🍬</span><b>গুড় ও মিষ্টি</b><span>Sweeteners</span></button>
+          <button class="category-card" data-category="All" style="--cat-bg:#e8f0e8"><span class="category-emoji">🧺</span><b>সব পণ্য</b><span>Shop All</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section product-section" id="products">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="section-kicker">CUSTOMER FAVOURITES</span><h2 class="section-title">জনপ্রিয় পণ্য</h2><p class="section-subtitle">যা আপনার বাজারের তালিকায় রাখতে পারেন</p></div>
+          <div class="product-toolbar" id="productToolbar">
+            <button class="filter-chip active" data-filter="All">সব</button>
+            <button class="filter-chip" data-filter="Honey">মধু</button>
+            <button class="filter-chip" data-filter="Oil & Ghee">তেল ও ঘি</button>
+            <button class="filter-chip" data-filter="Dates">খেজুর</button>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid">
+          <!-- Product cards are rendered from the editable product list in app.js. -->
+        </div>
+      </div>
+    </section>
+
+    <section class="combo-section" id="combos">
+      <div class="container">
+        <div class="combo-card">
+          <div class="combo-copy">
+            <span class="section-kicker">SMART SHOPPING · HAPPY SAVING</span>
+            <h2>একসাথে নিন,<br />সাশ্রয় করুন আরও।</h2>
+            <p>পরিবারের প্রয়োজনীয় কিছু পণ্য নিয়ে তৈরি করুন নিজের পছন্দের কম্বো। একবারে বাজার করুন, সময় বাঁচান।</p>
+            <a class="btn-primary" href="#products">কম্বো পণ্য দেখুন <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          </div>
+          <div class="combo-art">
+            <img src="https://www.bangladeshbusinessclub.com/cdn/shop/collections/natural-foods-2670454.png?v=1774626357&width=800" alt="প্রাকৃতিক খাবার, বাদাম, মধু, তেল ও ঘি" />
+            <div class="combo-tag">FAMILY<br />FAVOURITES</div>
+          </div>
+        </div>
+        <div class="split-feature">
+          <div class="feature-tile">
+            <div class="tile-copy"><small>FROM NATURE</small><h3>প্রাকৃতিক মধুর<br />মিষ্টি স্বাদ</h3><a href="#products" data-jump-category="Honey">মধু দেখুন →</a></div>
+            <img src="https://snakzz.com/cdn/shop/collections/ChatGPT_Image_Apr_28_2026_08_54_01_PM.png?v=1777398902&width=3840" alt="কাঁচের জারে প্রাকৃতিক মধু" />
+          </div>
+          <div class="feature-tile">
+            <div class="tile-copy"><small>EVERYDAY ESSENTIALS</small><h3>রান্নাঘরের<br />বিশ্বস্ত সঙ্গী</h3><a href="#products" data-jump-category="Spices">মসলা দেখুন →</a></div>
+            <img src="https://smotiramsweets.ca/cdn/shop/articles/blog_2.jpg?v=1715081222&width=1100" alt="বিভিন্ন রকমের রান্নার মসলা" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="promise-section" id="promise">
+      <div class="container">
+        <div class="section-head"><div><span class="section-kicker">WHY KHAILE SOKTI</span><h2 class="section-title">কেন Khaile Sokti?</h2><p class="section-subtitle">ভালো খাবার বেছে নেওয়াকে করি আরও সহজ</p></div></div>
+        <div class="promise-grid">
+          <article class="promise-card"><span class="promise-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v5c0 5 3.4 8.3 8 10 4.6-1.7 8-5 8-10V6l-8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span><div><h3>বাছাই করা পণ্য</h3><p>পণ্যের মান, উৎস ও প্যাকেজিং সম্পর্কে পরিষ্কার তথ্য দেওয়াই আমাদের লক্ষ্য।</p></div></article>
+          <article class="promise-card"><span class="promise-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="18" cy="19" r="1.5"/></svg></span><div><h3>সুবিধাজনক কেনাকাটা</h3><p>এক জায়গায় পছন্দের পণ্য দেখুন, কার্টে যোগ করুন এবং সহজে অর্ডার সাজান।</p></div></article>
+          <article class="promise-card"><span class="promise-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z"/></svg></span><div><h3>পরিবারকে গুরুত্ব</h3><p>প্রতিদিনের রান্না ও পরিবারের প্রয়োজন মাথায় রেখেই পণ্যের সংগ্রহ সাজানো।</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-head"><div><span class="section-kicker">KIND WORDS</span><h2 class="section-title">ক্রেতাদের অভিজ্ঞতা</h2><p class="section-subtitle">আপনাদের মতামত আমাদের আরও ভালো হতে সাহায্য করে</p></div></div>
+        <div class="reviews-grid">
+          <article class="review-card"><div class="review-stars">★★★★★</div><p>“পণ্য বাছাই করার সময় তথ্যগুলো সহজে বুঝতে পারা যায়। পরিবারের বাজার এক জায়গায় গুছিয়ে নেওয়া সুবিধাজনক।”</p><div class="review-user"><span class="avatar">স</span><div><b>সাবিহা রহমান</b><span>ঢাকা</span></div></div></article>
+          <article class="review-card"><div class="review-stars">★★★★★</div><p>“মধু আর খেজুরের কালেকশন দেখতে ভালো লেগেছে। কম্বো অপশন থাকলে বাজারের পরিকল্পনা করাও সহজ হয়।”</p><div class="review-user"><span class="avatar">আ</span><div><b>আরিফ হোসেন</b><span>চট্টগ্রাম</span></div></div></article>
+          <article class="review-card"><div class="review-stars">★★★★★</div><p>“পরিষ্কার ডিজাইন, পণ্য খুঁজে পাওয়া সহজ। কার্টে যোগ করে মোট দাম একসাথে দেখা যায়—এটাই ভালো লেগেছে।”</p><div class="review-user"><span class="avatar">ন</span><div><b>নুসরাত জাহান</b><span>সিলেট</span></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div class="container">
+        <div class="newsletter-box">
+          <div><h2>নতুন অফার মিস করবেন না!</h2><p>নতুন পণ্য ও অফারের খবর পেতে আমাদের সাথে থাকুন।</p></div>
+          <form class="newsletter-form" id="newsletterForm"><input type="email" required placeholder="আপনার ইমেইল লিখুন" aria-label="ইমেইল" /><button type="submit">সাবস্ক্রাইব</button></form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none"><path d="M7 23C8 13 15 7 26 6c-1 10-7 17-17 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 25c4-6 8-10 15-15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="brand-name"><b>Khaile Sokti</b><span>খাবারে ভরসা, প্রতিদিন শক্তি</span></span></a>
+          <p>পরিবারের প্রতিদিনের প্রয়োজনীয় খাবার খুঁজে পাওয়ার একটি সহজ ও সুন্দর ঠিকানা। ভালো খাবার, ভালো অভ্যাস।</p>
+          <div class="socials"><a href="#footer" aria-label="Facebook">f</a><a href="#footer" aria-label="Instagram">ig</a><a href="#footer" aria-label="YouTube">▶</a></div>
+        </div>
+        <div class="footer-col"><h4>দ্রুত লিংক</h4><a href="#home">হোম</a><a href="#categories">ক্যাটাগরি</a><a href="#products">সব পণ্য</a><a href="#combos">কম্বো অফার</a></div>
+        <div class="footer-col"><h4>কাস্টমার সাপোর্ট</h4><a href="#footer">কীভাবে অর্ডার করবেন</a><a href="#footer">ডেলিভারি তথ্য</a><a href="#footer">রিটার্ন ও রিফান্ড</a><a href="#footer">সাধারণ জিজ্ঞাসা</a></div>
+        <div class="footer-col"><h4>যোগাযোগ</h4><p>আপনার ব্যবসার ঠিকানা</p><p>ফোন: আপনার নম্বর যোগ করুন</p><p>ইমেইল: hello@khaile-sokti.com</p><p>সময়: শনি–বৃহস্পতি, সকাল ৯টা–রাত ৮টা</p></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> Khaile Sokti. সর্বস্বত্ব সংরক্ষিত।</span><div class="payment-pills"><span>COD</span><span>VISA</span><span>MASTER</span><span>bKash*</span></div></div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-modal="true" role="dialog">
+    <div class="drawer-head"><div><h3>আপনার কার্ট</h3><span id="drawerCount">0টি পণ্য</span></div><button class="icon-btn" id="closeCart" aria-label="কার্ট বন্ধ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="drawer-foot"><div class="subtotal-line"><span>সাবটোটাল</span><b id="subtotal">৳০</b></div><div class="subtotal-line"><span>ডেলিভারি চার্জ</span><b id="delivery">৳০</b></div><div class="subtotal-line total"><span>সর্বমোট</span><b id="total">৳০</b></div><button class="checkout-btn" id="checkoutBtn" disabled>চেকআউট</button><p class="checkout-note">ডেমো কার্ট · অর্ডার গ্রহণের জন্য backend সংযোগ প্রয়োজন</p></div>
+  </aside>
+
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-card">
+      <div class="modal-top"><div><h3 id="checkoutTitle">চেকআউট প্রস্তুত</h3><p>আপনার কার্টের অর্ডার সম্পন্ন করতে নিচের বিষয়টি দেখুন।</p></div><button class="icon-btn" id="closeModal" aria-label="বন্ধ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <div class="demo-alert">এটি Khaile Sokti-র front-end demo। অর্ডার বাস্তবে গ্রহণ, গ্রাহকের তথ্য সংরক্ষণ, কুরিয়ার ও পেমেন্ট পরিচালনার জন্য server/backend এবং payment gateway এখনও যুক্ত করা হয়নি। পণ্য ও দামও নমুনা হিসেবে দেওয়া।</div>
+      <div class="modal-actions"><button class="close-modal" id="backToShop">শপিং চালিয়ে যান</button><button class="continue" id="viewCartAgain">কার্ট দেখুন</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <nav class="mobile-bottom" aria-label="মোবাইল নেভিগেশন"><a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>হোম</a><a href="#categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>ক্যাটাগরি</a><button id="mobileSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>সার্চ</button><button id="mobileCart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.1 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L22 8H7"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>কার্ট</button></nav>
+
+  <script>
+    // Demo catalogue. Replace these sample names, prices and image URLs with your real products.
+    const products = [
+      { id: 1, name: "সুন্দরবনের খাঁটি মধু ৫০০ গ্রাম", category: "Honey", categoryBn: "মধু", price: 690, oldPrice: 750, badge: "জনপ্রিয়", rating: "4.9", image: "https://snakzz.com/cdn/shop/collections/ChatGPT_Image_Apr_28_2026_08_54_01_PM.png?v=1777398902&width=3840" },
+      { id: 2, name: "দেশি গাওয়া ঘি ৫০০ গ্রাম", category: "Oil & Ghee", categoryBn: "তেল ও ঘি", price: 990, oldPrice: 1080, badge: "১০% ছাড়", rating: "4.8", image: "https://panchacreations.com/cdn/shop/files/plaingh1-Photoroom-Photoroom_806355dc-95df-40d2-aa1b-b9df8a78285b.png?v=1756756364&width=1080" },
+      { id: 3, name: "আজওয়া প্রিমিয়াম খেজুর ৫০০ গ্রাম", category: "Dates", categoryBn: "খেজুর", price: 780, oldPrice: 850, badge: "বেস্ট সেলার", rating: "4.9", image: "https://harianbanyuasin.disway.id/upload/352c622c58c5a86417be0b1002a8bead.jpg" },
+      { id: 4, name: "দেশি সরিষার তেল ১ লিটার", category: "Oil & Ghee", categoryBn: "তেল ও ঘি", price: 380, oldPrice: 420, badge: "নতুন", rating: "4.7", image: "https://www.gethealthybowl.com/images/hb-cat-valueadded.webp" },
+      { id: 5, name: "প্রিমিয়াম মিক্সড নাটস ২৫০ গ্রাম", category: "Nuts", categoryBn: "বাদাম ও বীজ", price: 520, oldPrice: 590, badge: "সেভ ৭০৳", rating: "4.8", image: "https://www.bangladeshbusinessclub.com/cdn/shop/collections/natural-foods-2670454.png?v=1774626357&width=800" },
+      { id: 6, name: "ঘরোয়া শাহী মসলা মিক্স ২০০ গ্রাম", category: "Spices", categoryBn: "মসলা", price: 220, oldPrice: 250, badge: "অফার", rating: "4.8", image: "https://smotiramsweets.ca/cdn/shop/articles/blog_2.jpg?v=1715081222&width=1100" },
+      { id: 7, name: "অর্গানিক কালোজিরা চাল ১ কেজি", category: "Rice & Grains", categoryBn: "চাল ও শস্য", price: 190, oldPrice: 0, badge: "নতুন", rating: "4.7", image: "https://kshetrafoods.com/cdn/shop/files/Kshetra_All_products_range.jpg?v=1784559998&width=840" },
+      { id: 8, name: "খাঁটি পাটালি গুড় ৫০০ গ্রাম", category: "Sweeteners", categoryBn: "গুড় ও মিষ্টি", price: 240, oldPrice: 275, badge: "জনপ্রিয়", rating: "4.9", image: "https://ecohar.com/cdn/shop/t/4/assets/ecohar-cat-all.jpg?v=165258876992709936911783472303" }
+    ];
+
+    const money = n => "৳" + Number(n).toLocaleString("en-BD");
+    const productGrid = document.getElementById("productGrid");
+    const cart = new Map();
+    let activeFilter = "All";
+    let toastTimer;
+
+    function productCard(p) {
+      return `<article class="product-card">
+        <div class="product-image"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-fallback')"><span class="product-badge">${p.badge}</span><button class="wish-btn" data-wish="${p.id}" aria-label="পছন্দের তালিকায় রাখুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.8c0 5.2-8.8 10.1-8.8 10.1S3.2 14 3.2 8.8A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></button></div>
+        <div class="product-content"><span class="product-category">${p.categoryBn} · ${p.category}</span><h3 class="product-name">${p.name}</h3><div class="rating">★★★★★ <span>${p.rating} · ক্রেতাদের পছন্দ</span></div><div class="product-bottom"><div><span class="price">${money(p.price)}</span>${p.oldPrice ? `<span class="old-price">${money(p.oldPrice)}</span>` : ""}</div><button class="add-btn" data-add="${p.id}" aria-label="কার্টে যোগ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
+      </article>`;
+    }
+
+    function renderProducts() {
+      const search = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = products.filter(p => (activeFilter === "All" || p.category === activeFilter) && (!search || (p.name + " " + p.category + " " + p.categoryBn).toLowerCase().includes(search)));
+      productGrid.innerHTML = filtered.map(productCard).join("") + `<div class="no-results" style="display:${filtered.length ? "none" : "block"}">এই নামে কোনো পণ্য পাওয়া যায়নি। অন্য কিছু লিখে খুঁজুন।</div>`;
+      document.querySelectorAll(".filter-chip").forEach(btn => btn.classList.toggle("active", btn.dataset.filter === activeFilter));
+      document.querySelectorAll(".category-card").forEach(btn => btn.classList.toggle("selected", btn.dataset.category === activeFilter));
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function addToCart(id) {
+      cart.set(id, (cart.get(id) || 0) + 1);
+      renderCart();
+      showToast("পণ্যটি আপনার কার্টে যোগ হয়েছে");
+    }
+
+    function changeQty(id, amount) {
+      const next = (cart.get(id) || 0) + amount;
+      if (next <= 0) cart.delete(id); else cart.set(id, next);
+      renderCart();
+    }
+
+    function renderCart() {
+      const count = [...cart.values()].reduce((a, b) => a + b, 0);
+      const subtotal = [...cart.entries()].reduce((sum, [id, qty]) => sum + products.find(p => p.id === id).price * qty, 0);
+      const delivery = count ? (subtotal >= 1500 ? 0 : 60) : 0;
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("drawerCount").textContent = count + "টি পণ্য";
+      document.getElementById("subtotal").textContent = money(subtotal);
+      document.getElementById("delivery").textContent = delivery ? money(delivery) : (count ? "ফ্রি" : money(0));
+      document.getElementById("total").textContent = money(subtotal + delivery);
+      document.getElementById("checkoutBtn").disabled = count === 0;
+      const items = document.getElementById("cartItems");
+      if (!count) {
+        items.innerHTML = `<div class="cart-empty"><div class="empty-icon">🧺</div><b>আপনার কার্ট এখনো খালি</b><span>পছন্দের পণ্য যোগ করে কেনাকাটা শুরু করুন।</span></div>`;
+        return;
+      }
+      items.innerHTML = [...cart.entries()].map(([id, qty]) => {
+        const p = products.find(item => item.id === id);
+        return `<div class="cart-row"><img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'"><div><h4>${p.name}</h4><span class="cart-price">${money(p.price)} × ${qty}</span><div class="qty-control"><button data-qty="${id}" data-delta="-1" aria-label="একটি কমান">−</button><span>${qty}</span><button data-qty="${id}" data-delta="1" aria-label="একটি বাড়ান">+</button></div></div><button class="remove-item" data-remove="${id}" aria-label="পণ্য সরান"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg></button></div>`;
+      }).join("");
+    }
+
+    function openCart() {
+      document.getElementById("overlay").classList.add("open");
+      document.getElementById("cartDrawer").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeCart() {
+      document.getElementById("overlay").classList.remove("open");
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    productGrid.addEventListener("click", e => {
+      const add = e.target.closest("[data-add]");
+      const wish = e.target.closest("[data-wish]");
+      if (add) addToCart(Number(add.dataset.add));
+      if (wish) { wish.classList.toggle("liked"); showToast(wish.classList.contains("liked") ? "পছন্দের তালিকায় যোগ হয়েছে" : "পছন্দের তালিকা থেকে সরানো হয়েছে"); }
+    });
+    document.getElementById("cartItems").addEventListener("click", e => {
+      const qty = e.target.closest("[data-qty]");
+      const remove = e.target.closest("[data-remove]");
+      if (qty) changeQty(Number(qty.dataset.qty), Number(qty.dataset.delta));
+      if (remove) { cart.delete(Number(remove.dataset.remove)); renderCart(); }
+    });
+    document.getElementById("openCart").addEventListener("click", openCart);
+    document.getElementById("mobileCart").addEventListener("click", openCart);
+    document.getElementById("closeCart").addEventListener("click", closeCart);
+    document.getElementById("overlay").addEventListener("click", closeCart);
+    document.getElementById("checkoutBtn").addEventListener("click", () => { closeCart(); document.getElementById("checkoutModal").classList.add("open"); });
+    document.getElementById("closeModal").addEventListener("click", () => document.getElementById("checkoutModal").classList.remove("open"));
+    document.getElementById("backToShop").addEventListener("click", () => document.getElementById("checkoutModal").classList.remove("open"));
+    document.getElementById("viewCartAgain").addEventListener("click", () => { document.getElementById("checkoutModal").classList.remove("open"); openCart(); });
+    document.getElementById("checkoutModal").addEventListener("click", e => { if (e.target.id === "checkoutModal") e.currentTarget.classList.remove("open"); });
+
+    document.getElementById("productToolbar").addEventListener("click", e => {
+      const btn = e.target.closest("[data-filter]");
+      if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      renderProducts();
+    });
+    document.getElementById("categoryGrid").addEventListener("click", e => {
+      const btn = e.target.closest("[data-category]");
+      if (!btn) return;
+      activeFilter = btn.dataset.category;
+      if (activeFilter === "All") document.getElementById("searchInput").value = "";
+      renderProducts();
+      document.getElementById("products").scrollIntoView({behavior:"smooth"});
+    });
+    document.getElementById("searchForm").addEventListener("submit", e => { e.preventDefault(); activeFilter = "All"; renderProducts(); document.getElementById("products").scrollIntoView({behavior:"smooth"}); });
+    document.getElementById("searchInput").addEventListener("input", () => { activeFilter = "All"; renderProducts(); });
+    document.querySelectorAll("[data-jump-category]").forEach(link => link.addEventListener("click", () => { activeFilter = link.dataset.jumpCategory; renderProducts(); }));
+    document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("navWrap").classList.toggle("mobile-open"));
+    document.querySelectorAll(".nav-links a").forEach(link => link.addEventListener("click", () => document.getElementById("navWrap").classList.remove("mobile-open")));
+    document.getElementById("mobileSearch").addEventListener("click", () => {
+      const header = document.querySelector(".header-main");
+      const opened = header.classList.toggle("search-open");
+      if (opened) setTimeout(() => document.getElementById("searchInput").focus(), 120);
+      else { document.getElementById("searchInput").value = ""; activeFilter = "All"; renderProducts(); }
+    });
+    document.getElementById("newsletterForm").addEventListener("submit", e => { e.preventDefault(); showToast("ধন্যবাদ! Newsletter backend যুক্ত হলে সাবস্ক্রিপশন সংরক্ষিত হবে।"); e.currentTarget.reset(); });
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
